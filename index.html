@@ -900,7 +900,7 @@
   </div>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=3"></script>
 <script>
 (() => {
   const UNITS = [{"id": "u1", "name": "單元一：國家安全與威脅類型", "short": "一、國安與威脅", "pages": "p.11–16"}, {"id": "u2", "name": "單元二：我國全民國防與中共三戰", "short": "二、全民國防與三戰", "pages": "p.23–27"}, {"id": "u3", "name": "單元三：各國全民國防實踐比較", "short": "三、各國比較", "pages": "p.30–36"}, {"id": "u4", "name": "單元四：國際與區域安全情勢熱點", "short": "四、國際區域熱點", "pages": "p.45–59"}, {"id": "u5", "name": "單元五：共軍軍力、無人機與海洋治理", "short": "五、共軍／無人機／海洋", "pages": "p.64–72"}, {"id": "u6", "name": "單元六：考前易混淆陷阱綜合防呆", "short": "六、易混淆防呆", "pages": "全範圍統整"}, {"id": "extra", "name": "附加練習：全範圍進階與情境模擬題庫", "short": "✨ 附加練習", "pages": "p.11–72 強化 100 題"}, {"id": "extra2", "name": "附加練習2：進階歸納與考前衝刺題庫", "short": "🚀 附加練習2", "pages": "p.11–72 加碼 100 題"}];
@@ -930,21 +930,37 @@
   } catch (e) {}
   let roundLogged = false;
 
-  function syncNaProgressToCloud(immediate = false) {
-    if (!window.HYJ_SYNC) return;
-    window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, {
+  function getNaCursor() {
+    const slot = state.queue[state.idx];
+    return {
+      scope: state.scope || "all",
+      mode: state.mode || "quiz",
+      idx: Math.max(0, Number(state.idx || 0)),
+      qid: slot ? slot.qid : "",
+      deckLen: state.queue.length || QUESTIONS.length
+    };
+  }
+
+  function buildNaSnapshot(userInteracted = false) {
+    return {
       wrongIds: [...wrongSet].sort((a, b) => a - b),
       doneIds: [...doneSet].sort((a, b) => a - b),
       totalQuestions: QUESTIONS.length,
       attemptCount: doneSet.size,
-      lastScope: state.scope
-    }, immediate);
+      cursor: getNaCursor(),
+      userInteracted: !!userInteracted
+    };
+  }
+
+  function syncNaProgressToCloud(immediate = false, userInteracted = false) {
+    if (!window.HYJ_SYNC) return;
+    window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, buildNaSnapshot(userInteracted), immediate);
   }
 
   function notifyRoundFinished() {
     if (roundLogged) return;
     roundLogged = true;
-    syncNaProgressToCloud(true);
+    syncNaProgressToCloud(true, true);
     if (window.HYJ_SYNC) {
       window.HYJ_SYNC.logPractice({
         quizId: QUIZ_SYNC_ID,
@@ -958,7 +974,7 @@
 
   function saveWrongSet() {
     try { localStorage.setItem(WRONG_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
-    syncNaProgressToCloud(false);
+    syncNaProgressToCloud(false, true);
   }
 
   // Runtime State
@@ -1184,9 +1200,9 @@
             <button class="btn-nav" id="btnFinishNotes">📖 複習重點整理</button>
           </div>
         </div>`;
-      document.getElementById("btnFinishAgain").addEventListener("click", () => { buildQueue(); renderAll(); });
+      document.getElementById("btnFinishAgain").addEventListener("click", () => { buildQueue(); renderAll(); syncNaProgressToCloud(false, true); });
       const gw = document.getElementById("btnGoWrong");
-      if (gw) gw.addEventListener("click", () => { state.scope = "wrong"; buildQueue(); renderAll(); });
+      if (gw) gw.addEventListener("click", () => { state.scope = "wrong"; buildQueue(); renderAll(); syncNaProgressToCloud(false, true); });
       document.getElementById("btnFinishNotes").addEventListener("click", openNotesModal);
       return;
     }
@@ -1299,7 +1315,7 @@
     const isCorrect = (origIdx === q.ans);
     slot.selected = origIdx;
     doneSet.add(q.id);
-    syncNaProgressToCloud(false);
+    syncNaProgressToCloud(false, true);
 
     if (isCorrect) {
       slot.result = "right";
@@ -1331,6 +1347,7 @@
           crazyNextTimeout = null;
           if (state.idx + 1 < state.queue.length) {
             state.idx++;
+            syncNaProgressToCloud(false, true);
           } else {
             state.finished = true;
             notifyRoundFinished();
@@ -1387,6 +1404,7 @@
     } else {
       state.finished = false;
       state.idx = next;
+      syncNaProgressToCloud(false, true);
     }
     renderAll();
   }
@@ -1486,6 +1504,7 @@
     state.scope = btn.dataset.scope;
     buildQueue();
     renderAll();
+    syncNaProgressToCloud(false, true);
   });
 
   // Event Bindings: Modes (with Crazy Mode Intro Modal!)
@@ -1503,6 +1522,7 @@
     state.mode = targetMode;
     buildQueue();
     renderAll();
+    syncNaProgressToCloud(false, true);
   });
 
   function closeCrazyIntro() { $crazyIntroModal.classList.remove("open"); }
@@ -1514,6 +1534,7 @@
     state.mode = "crazy";
     buildQueue();
     renderAll();
+    syncNaProgressToCloud(false, true);
   });
 
   // Event Bindings: Controls
@@ -1559,6 +1580,7 @@
     state.finished = false;
     state.idx = Number(cell.dataset.jump);
     renderAll();
+    syncNaProgressToCloud(false, true);
   });
 
   // ============ Study Notes Modal & Lightbox ============
@@ -1705,20 +1727,38 @@
   if (window.HYJ_SYNC) {
     window.HYJ_SYNC.attachQuiz({
       quizId: QUIZ_SYNC_ID,
-      getSnapshot: () => ({
-        wrongIds: [...wrongSet].sort((a, b) => a - b),
-        doneIds: [...doneSet].sort((a, b) => a - b),
-        totalQuestions: QUESTIONS.length,
-        attemptCount: doneSet.size,
-        lastScope: state.scope
-      }),
-      onCloudUpdate: (entry) => {
+      getSnapshot: () => buildNaSnapshot(false),
+      onCloudUpdate: (entry, meta) => {
         if (Array.isArray(entry.wrongIds)) {
           wrongSet = new Set(entry.wrongIds.filter(id => Q_MAP[id]));
           try { localStorage.setItem(WRONG_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
         }
         if (Array.isArray(entry.doneIds)) {
           doneSet = new Set(entry.doneIds.filter(id => Q_MAP[id]));
+        }
+        if (meta && meta.allowCursorRestore && meta.cursor) {
+          const cur = meta.cursor;
+          const validScope = cur.scope && (cur.scope === "all" || cur.scope === "wrong" || UNIT_MAP[cur.scope]);
+          const validMode = cur.mode && ["quiz", "crazy", "study", "overview"].includes(cur.mode);
+          const curSlot = state.queue[state.idx];
+          const curQid = curSlot ? String(curSlot.qid) : "";
+          const targetQid = cur.qid ? String(cur.qid) : "";
+          const diffScope = validScope && cur.scope !== state.scope;
+          const diffMode = validMode && cur.mode !== state.mode;
+          const diffPos = (cur.idx > 0 && cur.idx !== state.idx) || (targetQid && targetQid !== curQid);
+          if (diffScope || diffMode || diffPos) {
+            if (validScope) state.scope = cur.scope;
+            if (validMode) state.mode = cur.mode;
+            buildQueue();
+            state.finished = false;
+            if (state.queue.length > 0) {
+              let targetIdx = targetQid ? state.queue.findIndex(slot => String(slot.qid) === targetQid) : -1;
+              if (targetIdx < 0 && Number.isFinite(cur.idx)) {
+                targetIdx = Math.max(0, Math.min(state.queue.length - 1, cur.idx));
+              }
+              if (targetIdx >= 0) state.idx = targetIdx;
+            }
+          }
         }
         renderAll();
       }
