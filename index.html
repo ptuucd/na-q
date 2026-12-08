@@ -900,7 +900,7 @@
   </div>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js?v=3"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=5"></script>
 <script>
 (() => {
   const UNITS = [{"id": "u1", "name": "單元一：國家安全與威脅類型", "short": "一、國安與威脅", "pages": "p.11–16"}, {"id": "u2", "name": "單元二：我國全民國防與中共三戰", "short": "二、全民國防與三戰", "pages": "p.23–27"}, {"id": "u3", "name": "單元三：各國全民國防實踐比較", "short": "三、各國比較", "pages": "p.30–36"}, {"id": "u4", "name": "單元四：國際與區域安全情勢熱點", "short": "四、國際區域熱點", "pages": "p.45–59"}, {"id": "u5", "name": "單元五：共軍軍力、無人機與海洋治理", "short": "五、共軍／無人機／海洋", "pages": "p.64–72"}, {"id": "u6", "name": "單元六：考前易混淆陷阱綜合防呆", "short": "六、易混淆防呆", "pages": "全範圍統整"}, {"id": "extra", "name": "附加練習：全範圍進階與情境模擬題庫", "short": "✨ 附加練習", "pages": "p.11–72 強化 100 題"}, {"id": "extra2", "name": "附加練習2：進階歸納與考前衝刺題庫", "short": "🚀 附加練習2", "pages": "p.11–72 加碼 100 題"}];
@@ -1316,6 +1316,9 @@
     slot.selected = origIdx;
     doneSet.add(q.id);
     syncNaProgressToCloud(false, true);
+    if (window.HYJ_SYNC && window.HYJ_SYNC.recordAnswer) {
+      window.HYJ_SYNC.recordAnswer({ quizId: QUIZ_SYNC_ID, qid: q.id, isCorrect, scope: state.scope, mode: state.mode });
+    }
 
     if (isCorrect) {
       slot.result = "right";
