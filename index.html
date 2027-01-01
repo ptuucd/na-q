@@ -318,8 +318,15 @@
     margin-top: 14px; padding: 12px 14px; border-radius: 11px;
     background: var(--amber-bg); border: 1px solid rgba(245, 158, 11, 0.5);
     color: var(--amber); font-weight: 700; font-size: 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
+  .modal-header .btn-icon { flex-shrink: 0; }
+  .note-table-wrap { width: 100%; overflow-x: auto; }
+  @media (max-height: 600px) {
+    .topbar { position: static; }
+    .modal-box.wide { height: 96vh; }
+  }
+  .q-card, .panel { scroll-margin-top: 88px; }
   .countdown-pill {
     font-size: 16px; font-weight: 900; padding: 2px 10px; border-radius: 999px;
     background: var(--amber); color: #0b0f17;
@@ -727,7 +734,7 @@
             <li><span class="hl">主權完整</span></li>
           </ol>
           <h4>2. 傳統 vs. 非傳統安全威脅與三大特性（p.12、p.16）</h4>
-          <table class="note-table">
+          <div class="note-table-wrap"><table class="note-table">
             <thead>
               <tr><th>傳統安全威脅（僅記 3 項）</th><th>非傳統安全威脅</th><th>非傳統三大特性（p.16）</th></tr>
             </thead>
@@ -738,7 +745,7 @@
                 <td>1. <strong>跨國性</strong><br>2. <strong>廣泛性</strong><br>3. <strong>相互影響性</strong></td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="note-sec" data-note-sec="2" id="noteSec2">
@@ -762,7 +769,7 @@
 
         <div class="note-sec" data-note-sec="3" id="noteSec3">
           <h3>三、各國全民國防實踐比較（課本 p.30–36）</h3>
-          <table class="note-table">
+          <div class="note-table-wrap"><table class="note-table">
             <thead>
               <tr><th style="width:16%;">國家</th><th style="width:30%;">核心制度與關鍵年份</th><th>考前必記重點與關鍵字</th></tr>
             </thead>
@@ -788,7 +795,7 @@
                 <td>① <strong>1957 年 10 月 4 日</strong>：前<span class="hl">蘇聯</span>率先發射史上第一顆人造衛星「<span class="hl">史普尼克 1 號</span>」。<br>② <strong>1958 年</strong>：美國發射「<strong>探險者一號</strong>」並緊急制定《國防教育法》。<br>③ 強調「<span class="hl">保衛國家和民族利益是全體國民的首要職責</span>」，高度推崇英雄至上主義。</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="note-sec" data-note-sec="4" id="noteSec4">
@@ -845,7 +852,7 @@
 
         <div class="note-sec" data-note-sec="6" id="noteSec6">
           <h3>六、考前 30 秒速查：高頻易混淆名詞防呆表</h3>
-          <table class="note-table">
+          <div class="note-table-wrap"><table class="note-table">
             <thead>
               <tr><th>易混淆組別</th><th>項目 A（正解對照）</th><th>項目 B（正解對照）</th></tr>
             </thead>
@@ -871,7 +878,7 @@
                 <td><span class="hl-red">非傳統安全威脅</span>：民生（食衣住行育樂）與<strong>恐怖分子</strong>。</td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
           <div class="trap-alert">
             <strong>⚠️ 考前最後提醒（三大高頻陷阱）：</strong><br>
             ① <strong>恐怖分子</strong>屬於「非傳統」安全威脅；<br>
@@ -900,7 +907,7 @@
   </div>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js?v=5"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=12"></script>
 <script>
 (() => {
   const UNITS = [{"id": "u1", "name": "單元一：國家安全與威脅類型", "short": "一、國安與威脅", "pages": "p.11–16"}, {"id": "u2", "name": "單元二：我國全民國防與中共三戰", "short": "二、全民國防與三戰", "pages": "p.23–27"}, {"id": "u3", "name": "單元三：各國全民國防實踐比較", "short": "三、各國比較", "pages": "p.30–36"}, {"id": "u4", "name": "單元四：國際與區域安全情勢熱點", "short": "四、國際區域熱點", "pages": "p.45–59"}, {"id": "u5", "name": "單元五：共軍軍力、無人機與海洋治理", "short": "五、共軍／無人機／海洋", "pages": "p.64–72"}, {"id": "u6", "name": "單元六：考前易混淆陷阱綜合防呆", "short": "六、易混淆防呆", "pages": "全範圍統整"}, {"id": "extra", "name": "附加練習：全範圍進階與情境模擬題庫", "short": "✨ 附加練習", "pages": "p.11–72 強化 100 題"}, {"id": "extra2", "name": "附加練習2：進階歸納與考前衝刺題庫", "short": "🚀 附加練習2", "pages": "p.11–72 加碼 100 題"}];
@@ -1114,6 +1121,7 @@
       btn.classList.toggle("active", btn.dataset.mode === state.mode);
     });
     $btnRedoOne.style.display = (state.mode === "quiz" || state.mode === "crazy") ? "inline-flex" : "none";
+    $btnRedoOne.disabled = (state.mode === "crazy" && state.crazyCountdown > 0);
   }
 
   function renderStats() {
@@ -1432,63 +1440,77 @@
             placeholder="🔍 關鍵字搜尋題目、選項、解析或課本頁碼（例如：p.51、火箭軍、哭牆、94年）..." />
           <button class="btn-sm" id="ovClear">清除</button>
         </div>
-        <div style="font-size:12.5px; color:var(--text-muted);">
+        <div style="font-size:12.5px; color:var(--text-muted);" id="ovCount">
           顯示 <strong>${filtered.length}</strong> / ${list.length} 題（綠色標記為正確答案，可點右側按鈕加入或移出錯題本）
         </div>
-      </div>`;
-
-    if (filtered.length === 0) {
-      html += `<div class="q-card empty-card"><h3>找不到符合「${escapeHtml(state.overviewQuery)}」的題目</h3><p>請嘗試其他關鍵字或切換單元。</p></div>`;
-    } else {
-      html += filtered.map((q, idx) => {
-        const inW = wrongSet.has(q.id);
-        return `
-          <div class="ov-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div class="q-badges">
-                <span class="badge unit">${UNIT_MAP[q.unit].short}</span>
-                <span class="badge">#${q.id}</span>
-              </div>
-              <button class="btn-wrong-toggle ${inW ? 'in-list' : ''}" data-ov-wrong="${q.id}">
-                ${inW ? "✕ 移出錯題本" : "＋ 加入錯題本"}
-              </button>
-            </div>
-            <div class="ov-q">${idx + 1}. ${escapeHtml(q.q)}</div>
-            <div class="ov-opts">
-              ${q.options.map((opt, oi) => `
-                <div class="ov-opt ${oi === q.ans ? 'ans' : ''}">
-                  ${oi === q.ans ? "✔ " : ""}${LABELS[oi]}. ${escapeHtml(opt)}
-                </div>`).join("")}
-            </div>
-            <div class="ov-exp">💡 ${escapeHtml(q.explain)}</div>
-          </div>`;
-      }).join("");
-    }
+      </div><div id="ovList"></div>`;
 
     $stage.innerHTML = html;
 
+    const renderOvItems = () => {
+      const qLower = state.overviewQuery.trim().toLowerCase();
+      const curFiltered = list.filter(q => {
+        if (!qLower) return true;
+        return q.q.toLowerCase().includes(qLower) ||
+          q.explain.toLowerCase().includes(qLower) ||
+          q.options.some(o => o.toLowerCase().includes(qLower)) ||
+          String(q.id) === qLower ||
+          UNIT_MAP[q.unit].short.toLowerCase().includes(qLower);
+      });
+      const countEl = document.getElementById("ovCount");
+      if (countEl) countEl.innerHTML = `顯示 <strong>${curFiltered.length}</strong> / ${list.length} 題（綠色標記為正確答案，可點右側按鈕加入或移出錯題本）`;
+      const listEl = document.getElementById("ovList");
+      if (!listEl) return;
+      if (curFiltered.length === 0) {
+        listEl.innerHTML = `<div class="q-card empty-card"><h3>找不到符合「${escapeHtml(state.overviewQuery)}」的題目</h3><p>請嘗試其他關鍵字或切換單元。</p></div>`;
+      } else {
+        listEl.innerHTML = curFiltered.map((q, idx) => {
+          const inW = wrongSet.has(q.id);
+          return `
+            <div class="ov-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="q-badges">
+                  <span class="badge unit">${UNIT_MAP[q.unit].short}</span>
+                  <span class="badge">#${q.id}</span>
+                </div>
+                <button class="btn-wrong-toggle ${inW ? 'in-list' : ''}" data-ov-wrong="${q.id}">
+                  ${inW ? "✕ 移出錯題本" : "＋ 加入錯題本"}
+                </button>
+              </div>
+              <div class="ov-q">${idx + 1}. ${escapeHtml(q.q)}</div>
+              <div class="ov-opts">
+                ${q.options.map((opt, oi) => `
+                  <div class="ov-opt ${oi === q.ans ? 'ans' : ''}">
+                    ${oi === q.ans ? "✔ " : ""}${LABELS[oi]}. ${escapeHtml(opt)}
+                  </div>`).join("")}
+              </div>
+              <div class="ov-exp">💡 ${escapeHtml(q.explain)}</div>
+            </div>`;
+        }).join("");
+      }
+      listEl.querySelectorAll("[data-ov-wrong]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.ovWrong);
+          if (wrongSet.has(qid)) wrongSet.delete(qid);
+          else wrongSet.add(qid);
+          saveWrongSet();
+          renderUnits();
+          renderOvItems();
+        });
+      });
+    };
+
+    renderOvItems();
     const $ovSearch = document.getElementById("ovSearch");
     $ovSearch.addEventListener("input", e => {
       state.overviewQuery = e.target.value;
-      const pos = $ovSearch.selectionStart;
-      renderOverview();
-      const el = document.getElementById("ovSearch");
-      el.focus();
-      el.setSelectionRange(pos, pos);
+      renderOvItems();
     });
     document.getElementById("ovClear").addEventListener("click", () => {
       state.overviewQuery = "";
-      renderOverview();
-    });
-    $stage.querySelectorAll("[data-ov-wrong]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const qid = Number(btn.dataset.ovWrong);
-        if (wrongSet.has(qid)) wrongSet.delete(qid);
-        else wrongSet.add(qid);
-        saveWrongSet();
-        renderUnits();
-        renderOverview();
-      });
+      $ovSearch.value = "";
+      renderOvItems();
+      $ovSearch.focus();
     });
   }
 
@@ -1556,9 +1578,11 @@
     renderAll();
   });
   $btnRedoOne.addEventListener("click", () => {
-    if (state.mode === "overview" || state.finished || !state.queue[state.idx]) return;
+    if (state.mode === "overview" || state.finished || state.crazyCountdown > 0 || !state.queue[state.idx]) return;
     clearCrazyTimers();
     const slot = state.queue[state.idx];
+    if (slot.result === "correct") state.rightCount = Math.max(0, state.rightCount - 1);
+    else if (slot.result === "wrong") state.wrongCount = Math.max(0, state.wrongCount - 1);
     slot.selected = null;
     slot.result = null;
     slot.locked = false;
@@ -1687,8 +1711,10 @@
 
   // Keyboard Shortcuts
   document.addEventListener("keydown", e => {
-    const tag = (e.target.tagName || "").toLowerCase();
-    const typing = tag === "input" || tag === "textarea";
+    if (!e.key) return;
+    if (["hyj-auth-modal", "hyj-lb-modal", "hyj-notice-modal"].some(id => { const el = document.getElementById(id); return el && el.style.display === "flex"; })) return;
+    const tag = (e.target && e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
 
     if (e.key === "Escape") {
       if ($lb.classList.contains("open")) { $lb.classList.remove("open"); return; }
@@ -1732,8 +1758,11 @@
       quizId: QUIZ_SYNC_ID,
       getSnapshot: () => buildNaSnapshot(false),
       onCloudUpdate: (entry, meta) => {
+        const prevWrongSig = [...wrongSet].sort((a, b) => a - b).join(",");
+        let wrongChanged = false;
         if (Array.isArray(entry.wrongIds)) {
           wrongSet = new Set(entry.wrongIds.filter(id => Q_MAP[id]));
+          wrongChanged = ([...wrongSet].sort((a, b) => a - b).join(",") !== prevWrongSig);
           try { localStorage.setItem(WRONG_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
         }
         if (Array.isArray(entry.doneIds)) {
@@ -1761,7 +1790,11 @@
               }
               if (targetIdx >= 0) state.idx = targetIdx;
             }
+          } else if (wrongChanged && state.scope === "wrong") {
+            buildQueue();
           }
+        } else if (wrongChanged && state.scope === "wrong") {
+          buildQueue();
         }
         renderAll();
       }
